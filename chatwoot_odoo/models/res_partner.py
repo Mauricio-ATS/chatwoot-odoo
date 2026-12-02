@@ -1,5 +1,16 @@
-from odoo import models
+from odoo import models, fields
 
-#precisa disso no odoo16 pra nao dar erro de campo invalido: phone_sanitized
+
 class ResPartner(models.Model):
-    _inherit = ['res.partner', 'mail.thread.phone']
+    _inherit = 'res.partner'
+
+    phone_sanitized = fields.Char(
+        string='Sanitized Phone',
+        compute='_compute_phone_sanitized',
+    )
+
+    def _compute_phone_sanitized(self):
+        for partner in self:
+            partner.phone_sanitized = partner.phone_get_sanitized_number(
+                partner.phone or partner.mobile
+            )
