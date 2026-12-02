@@ -19,3 +19,4 @@
 from . import res_company
 from . import chatwoot
 from . import chatwoot_users
+from . import res_partner

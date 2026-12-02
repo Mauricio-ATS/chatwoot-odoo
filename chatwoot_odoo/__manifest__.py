@@ -17,6 +17,7 @@ associadas ao helpdesk, permitindo registro de conversas do Chatwoot como ticket
     'maintainer': 'Mauricio-ATS, ATSTi',
     'website': 'https://github.com/ATSTI/ats-odoo',
     'depends': [
+        'phone_validation',
         'base_setup',
         'helpdesk_mgmt'
     ],
